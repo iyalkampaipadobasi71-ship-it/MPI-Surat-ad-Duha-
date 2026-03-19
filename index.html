@@ -1,0 +1,1485 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Pembelajaran Surah Ad-Duha</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            overflow-x: hidden;
+            min-height: 100%;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-shapes {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite;
+        }
+
+        .shape:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            width: 80px;
+            height: 80px;
+            background: #fff;
+            border-radius: 50%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            top: 60%;
+            left: 80%;
+            width: 60px;
+            height: 60px;
+            background: #ffeb3b;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            animation-delay: 5s;
+        }
+
+        .shape:nth-child(3) {
+            top: 30%;
+            left: 70%;
+            width: 100px;
+            height: 100px;
+            background: #00f2fe;
+            border-radius: 20px;
+            animation-delay: 3s;
+        }
+
+        .shape:nth-child(4) {
+            top: 70%;
+            left: 20%;
+            width: 70px;
+            height: 70px;
+            background: #f093fb;
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            animation-delay: 7s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(90deg); }
+            50% { transform: translateY(-60px) rotate(180deg); }
+            75% { transform: translateY(-30px) rotate(270deg); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            min-height: 100%;
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(17, 153, 142, 0.4);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(240, 147, 251, 0.4);
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .btn-info:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(79, 172, 254, 0.4);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .menu-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+        }
+
+        .menu-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%);
+            height: 100%;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(56, 239, 125, 0.5);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 25px;
+            padding: 2.5rem;
+            max-width: 600px;
+            max-height: 80%;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .ayat-arabic {
+            font-size: 1.8rem;
+            text-align: right;
+            direction: rtl;
+            line-height: 2.5;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 1rem 0;
+            border-right: 5px solid #667eea;
+        }
+
+        .drag-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .drag-item {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 15px;
+            cursor: move;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .drag-item:hover {
+            transform: scale(1.05);
+        }
+
+        .drop-zone {
+            border: 3px dashed #667eea;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            min-height: 100px;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .drop-zone.drag-over {
+            background: rgba(102, 126, 234, 0.3);
+            border-color: #764ba2;
+            transform: scale(1.02);
+        }
+
+        .quiz-option {
+            background: white;
+            border: 3px solid #e0e0e0;
+            padding: 1.2rem;
+            border-radius: 15px;
+            margin: 0.8rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .quiz-option:hover {
+            border-color: #667eea;
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .quiz-option.correct {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border-color: #11998e;
+            animation: correctPulse 0.5s ease;
+        }
+
+        .quiz-option.wrong {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-color: #f5576c;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .leaderboard {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            box-shadow: 0 0 30px rgba(30, 60, 114, 0.5);
+        }
+
+        .leaderboard h3 {
+            color: #00f2fe;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.8);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .leaderboard-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem;
+            border-radius: 15px;
+            margin: 0.8rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 2px solid rgba(0, 242, 254, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .leaderboard-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #00f2fe;
+            transform: translateX(10px);
+        }
+
+        .leaderboard-rank {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .leaderboard-name {
+            flex: 1;
+            margin: 0 1rem;
+            color: white;
+            font-weight: 600;
+        }
+
+        .leaderboard-score {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .reflection-form {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+        }
+
+        .reflection-form textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .reflection-form textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .star {
+            display: inline-block;
+            color: #ffd700;
+            font-size: 2rem;
+            animation: starBounce 0.5s ease;
+        }
+
+        @keyframes starBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.5); }
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.4);
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #636363 0%, #a2ab58 100%);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(99, 99, 99, 0.4);
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            color: white;
+            margin: 0.5rem;
+        }
+
+        .level-easy {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .level-medium {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .level-hard {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="floating-shapes">
+   <div class="shape"></div>
+   <div class="shape"></div>
+   <div class="shape"></div>
+   <div class="shape"></div>
+  </div>
+  <div class="container"><!-- Halaman Input Nama -->
+   <div class="page active" id="inputPage">
+    <div class="card">
+     <h1 id="mainTitle">🌟 Surah Ad-Duha 🌟</h1>
+     <p class="subtitle" id="subtitle">Media Pembelajaran Interaktif Futuristik</p>
+     <form id="studentForm">
+      <div class="form-group"><label for="nama">Nama Lengkap:</label> <input type="text" id="nama" required placeholder="Masukkan nama lengkap Anda">
+      </div>
+      <div class="form-group"><label for="kelas">Kelas:</label> <select id="kelas" required> <option value="">Pilih Kelas</option> <option value="VI A">VI A</option> <option value="VI B">VI B</option> <option value="VI C">VI C</option> <option value="VI D">VI D</option> <option value="VI E">VI E</option> </select>
+      </div><button type="submit" class="btn btn-primary" id="startButton">🚀 Mulai Belajar</button>
+     </form>
+     <div class="footer">
+      <p id="creatorText">Created by: Syahrial</p>
+      <p><a href="https://www.instagram.com/kampaisyahrial" target="_blank" rel="noopener noreferrer">📱 Instagram: @kampaisyahrial</a></p>
+     </div>
+    </div>
+   </div><!-- Menu Utama -->
+   <div class="page" id="menuPage">
+    <div class="card">
+     <h1>🎯 Menu Pembelajaran</h1>
+     <p class="subtitle">Selamat datang, <strong id="welcomeName"></strong> dari kelas <strong id="welcomeClass"></strong>!</p>
+     <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+     </div>
+     <div class="menu-grid">
+      <div class="menu-item" onclick="showPage('materiPage')" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+       <h3>📖 Materi</h3>
+       <p>Pelajari Surah Ad-Duha dengan lengkap</p>
+      </div>
+      <div class="menu-item" onclick="showPage('hafalanPage')" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+       <h3>🎤 Hafalan</h3>
+       <p>Latihan menghafal ayat demi ayat</p>
+      </div>
+      <div class="menu-item" onclick="showPage('dragDropPage')" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+       <h3>🎯 Latihan</h3>
+       <p>Drag &amp; Drop ayat-ayat</p>
+      </div>
+      <div class="menu-item" onclick="showPage('quizMenuPage')" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+       <h3 id="quizButton">🏆 Kuis Interaktif</h3>
+       <p>Uji pemahamanmu dengan 3 level</p>
+      </div>
+      <div class="menu-item" onclick="showPage('leaderboardPage')" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+       <h3>👑 Leaderboard</h3>
+       <p>Lihat peringkat terbaik</p>
+      </div>
+      <div class="menu-item" onclick="showPage('reflectionPage')" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+       <h3>💭 Refleksi</h3>
+       <p>Evaluasi pembelajaran Anda</p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Halaman Materi -->
+   <div class="page" id="materiPage">
+    <div class="card">
+     <h1>📖 Materi Surah Ad-Duha</h1>
+     <div style="margin: 2rem 0;">
+      <h2 style="color: #667eea; margin-bottom: 1rem;">🌅 Surah Ad-Duha (Waktu Duha)</h2>
+      <p style="margin-bottom: 1rem; line-height: 1.8; color: #555;">Surah Ad-Duha adalah surah ke-93 dalam Al-Qur'an yang terdiri dari 11 ayat. Surah ini turun di Makkah dan mengandung pesan tentang kasih sayang Allah kepada Rasulullah SAW.</p>
+      <div class="ayat-arabic">
+       بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+      </div>
+      <div class="ayat-arabic">
+       وَالضُّحَىٰ ﴿١﴾ وَاللَّيْلِ إِذَا سَجَىٰ ﴿٢﴾ مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ ﴿٣﴾
+      </div><button class="btn btn-info" style="margin: 1rem 0;" onclick="openModal('ayatModal')">📜 Lihat Semua Ayat &amp; Terjemahan</button>
+      <h3 style="color: #764ba2; margin: 2rem 0 1rem 0;">✨ Pesan Pokok Surah Ad-Duha:</h3>
+      <div style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 1.5rem; border-radius: 15px; margin-bottom: 1rem;">
+       <ol style="padding-left: 1.5rem; line-height: 2;">
+        <li><strong>Jaminan Perlindungan Allah</strong> - Allah tidak akan meninggalkan hamba-Nya</li>
+        <li><strong>Kehidupan yang Lebih Baik</strong> - Masa depan akan lebih baik dari masa lalu</li>
+        <li><strong>Bersyukur atas Nikmat</strong> - Mengingat nikmat Allah yang telah diberikan</li>
+        <li><strong>Berbagi dengan Sesama</strong> - Membantu anak yatim dan orang yang membutuhkan</li>
+        <li><strong>Saling Mema'afkan</strong> - Meneladani sifat pemaaf Allah SWT</li>
+       </ol>
+      </div><button class="btn btn-success" onclick="openModal('hikmahModal')">💎 Hikmah &amp; Keutamaan</button>
+     </div><button class="back-btn" onclick="showPage('menuPage'); updateProgress(20);">← Kembali ke Menu</button>
+    </div>
+   </div><!-- Halaman Hafalan -->
+   <div class="page" id="hafalanPage">
+    <div class="card">
+     <h1>🎤 Latihan Hafalan</h1>
+     <div style="margin: 2rem 0;">
+      <h3 style="color: #667eea; margin-bottom: 1rem;">Klik ayat untuk menampilkan terjemahan:</h3>
+      <div id="hafalanContainer"></div>
+     </div><button class="back-btn" onclick="showPage('menuPage'); updateProgress(40);">← Kembali ke Menu</button>
+    </div>
+   </div><!-- Halaman Drag & Drop -->
+   <div class="page" id="dragDropPage">
+    <div class="card">
+     <h1>🎯 Latihan Drag &amp; Drop</h1>
+     <p class="subtitle">Susun urutan ayat dengan benar!</p>
+     <div style="margin: 2rem 0;">
+      <h3 style="color: #667eea; margin-bottom: 1rem;">Seret ayat ke urutan yang benar:</h3>
+      <div class="drag-container" id="dragItems"></div>
+      <div class="drop-zone" id="dropZone">
+       <p style="text-align: center; color: #667eea; font-weight: 600;">Letakkan ayat di sini</p>
+      </div><button class="btn btn-success" onclick="checkDragDrop()">✅ Periksa Jawaban</button>
+     </div><button class="back-btn" onclick="showPage('menuPage'); updateProgress(60);">← Kembali ke Menu</button>
+    </div>
+   </div><!-- Menu Kuis -->
+   <div class="page" id="quizMenuPage">
+    <div class="card">
+     <h1>🏆 Pilih Level Kuis</h1>
+     <p class="subtitle">Uji pemahamanmu dengan berbagai tingkat kesulitan!</p>
+     <div style="margin: 2rem 0;">
+      <div class="menu-item level-easy" onclick="startQuiz('easy')" style="margin-bottom: 1rem; cursor: pointer;">
+       <h3>🌟 Level Mudah</h3>
+       <p>10 soal pilihan ganda dasar</p>
+      </div>
+      <div class="menu-item level-medium" onclick="startQuiz('medium')" style="margin-bottom: 1rem; cursor: pointer;">
+       <h3>⭐ Level Menengah</h3>
+       <p>10 soal dengan tingkat kesulitan sedang</p>
+      </div>
+      <div class="menu-item level-hard" onclick="startQuiz('hard')" style="margin-bottom: 1rem; cursor: pointer;">
+       <h3>💫 Level Sulit</h3>
+       <p>10 soal menantang untuk juara</p>
+      </div>
+     </div><button class="back-btn" onclick="showPage('menuPage');">← Kembali ke Menu</button>
+    </div>
+   </div><!-- Halaman Kuis -->
+   <div class="page" id="quizPage">
+    <div class="card">
+     <div class="level-badge" id="quizLevelBadge"></div>
+     <div class="score-display" id="scoreDisplay">
+      Skor: 0 / 0
+     </div>
+     <div style="margin: 2rem 0;">
+      <h2 id="questionNumber" style="color: #667eea; margin-bottom: 1rem;"></h2>
+      <p id="questionText" style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 1.5rem;"></p>
+      <div id="optionsContainer"></div><button class="btn btn-primary" id="nextButton" style="margin-top: 1.5rem; display: none;" onclick="nextQuestion()">Pertanyaan Selanjutnya →</button>
+     </div><button class="back-btn" onclick="showPage('quizMenuPage');">← Kembali ke Menu Kuis</button>
+    </div>
+   </div><!-- Halaman Leaderboard -->
+   <div class="page" id="leaderboardPage">
+    <div class="card">
+     <h1>👑 Leaderboard</h1>
+     <p class="subtitle">Para Juara Pembelajaran Surah Ad-Duha</p>
+     <div class="leaderboard">
+      <h3>🏆 TOP SCORER 🏆</h3>
+      <div id="leaderboardContainer"></div>
+     </div><button class="back-btn" onclick="showPage('menuPage');">← Kembali ke Menu</button>
+    </div>
+   </div><!-- Halaman Refleksi -->
+   <div class="page" id="reflectionPage">
+    <div class="card">
+     <h1>💭 Refleksi Pembelajaran</h1>
+     <p class="subtitle">Evaluasi pemahaman dan proses belajar Anda</p>
+     <div class="reflection-form">
+      <h3 style="color: #667eea; margin-bottom: 1rem;">1. Apa yang telah Anda pelajari dari Surah Ad-Duha?</h3><textarea id="reflection1" placeholder="Tuliskan pemahaman Anda..."></textarea>
+      <h3 style="color: #667eea; margin: 1.5rem 0 1rem 0;">2. Bagaimana Anda akan mengamalkan pesan Surah Ad-Duha dalam kehidupan sehari-hari?</h3><textarea id="reflection2" placeholder="Tuliskan rencana Anda..."></textarea>
+      <h3 style="color: #667eea; margin: 1.5rem 0 1rem 0;">3. Apa tantangan yang Anda hadapi selama pembelajaran ini?</h3><textarea id="reflection3" placeholder="Ceritakan pengalaman Anda..."></textarea> <button class="btn btn-success" style="margin-top: 1.5rem;" onclick="submitReflection()">✅ Selesai &amp; Simpan Refleksi</button>
+     </div><button class="back-btn" onclick="showPage('menuPage'); updateProgress(100);">← Kembali ke Menu</button>
+    </div>
+   </div>
+  </div><!-- Modal Ayat -->
+  <div class="modal" id="ayatModal">
+   <div class="modal-content">
+    <h2 class="modal-header">📜 Surah Ad-Duha Lengkap</h2>
+    <div style="margin: 1.5rem 0;">
+     <div class="ayat-arabic">
+      وَالضُّحَىٰ ﴿١﴾
+     </div>
+     <p style="color: #555; margin-bottom: 1rem;"><strong>1.</strong> Demi waktu duha (pagi).</p>
+     <div class="ayat-arabic">
+      وَاللَّيْلِ إِذَا سَجَىٰ ﴿٢﴾
+     </div>
+     <p style="color: #555; margin-bottom: 1rem;"><strong>2.</strong> Dan demi malam apabila telah sunyi.</p>
+     <div class="ayat-arabic">
+      مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ ﴿٣﴾
+     </div>
+     <p style="color: #555; margin-bottom: 1rem;"><strong>3.</strong> Tuhanmu tidak meninggalkan kamu dan tidak pula membenci.</p>
+     <div class="ayat-arabic">
+      وَلَلْآخِرَةُ خَيْرٌ لَّكَ مِنَ الْأُولَىٰ ﴿٤﴾
+     </div>
+     <p style="color: #555; margin-bottom: 1rem;"><strong>4.</strong> Dan sungguh, yang kemudian itu lebih baik bagimu daripada yang permulaan.</p>
+     <div class="ayat-arabic">
+      وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ ﴿٥﴾
+     </div>
+     <p style="color: #555; margin-bottom: 1rem;"><strong>5.</strong> Dan kelak Tuhanmu pasti memberikan karunia-Nya kepadamu, sehingga kamu menjadi puas.</p>
+     <div class="ayat-arabic">
+      أَلَمْ يَجِدْكَ يَتِيمًا فَآوَىٰ ﴿٦﴾
+     </div>
+     <p style="color: #555; margin-bottom: 1rem;"><strong>6.</strong> Bukankah Dia mendapatimu sebagai seorang yatim, lalu Dia melindungi(mu).</p>
+     <div class="ayat-arabic">
+      وَوَجَدَكَ ضَآلًّا فَهَدَىٰ ﴿٧﴾
+     </div>
+     <p style="color: #555; margin-bottom: 1rem;"><strong>7.</strong> Dan Dia mendapatimu sebagai seorang yang bingung, lalu Dia memberikan petunjuk.</p>
+     <div class="ayat-arabic">
+      وَوَجَدَكَ عَآئِلًا فَأَغْنَىٰ ﴿٨﴾
+     </div>
+     <p style="color: #555; margin-bottom: 1rem;"><strong>8.</strong> Dan Dia mendapatimu sebagai seorang yang kekurangan, lalu Dia memberikan kecukupan.</p>
+     <div class="ayat-arabic">
+      فَأَمَّا الْيَتِيمَ فَلَا تَقْهَرْ ﴿٩﴾
+     </div>
+     <p style="color: #555; margin-bottom: 1rem;"><strong>9.</strong> Maka terhadap anak yatim, janganlah kamu berlaku sewenang-wenang.</p>
+     <div class="ayat-arabic">
+      وَأَمَّا السَّآئِلَ فَلَا تَنْهَرْ ﴿١٠﴾
+     </div>
+     <p style="color: #555; margin-bottom: 1rem;"><strong>10.</strong> Dan terhadap orang yang meminta-minta, janganlah kamu menghardik(nya).</p>
+     <div class="ayat-arabic">
+      وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ ﴿١١﴾
+     </div>
+     <p style="color: #555; margin-bottom: 1rem;"><strong>11.</strong> Dan terhadap nikmat Tuhanmu, hendaklah kamu nyatakan (dengan bersyukur).</p>
+    </div><button class="btn btn-primary" onclick="closeModal('ayatModal')">Tutup</button>
+   </div>
+  </div><!-- Modal Hikmah -->
+  <div class="modal" id="hikmahModal">
+   <div class="modal-content">
+    <h2 class="modal-header">💎 Hikmah &amp; Keutamaan</h2>
+    <div style="margin: 1.5rem 0; line-height: 1.8;">
+     <h3 style="color: #667eea; margin-bottom: 1rem;">🌟 Keutamaan Surah Ad-Duha:</h3>
+     <ul style="padding-left: 1.5rem; margin-bottom: 1.5rem;">
+      <li>Menghilangkan kesedihan dan kegelisahan hati</li>
+      <li>Mendatangkan kelapangan rezeki dan keberkahan</li>
+      <li>Menumbuhkan rasa syukur kepada Allah SWT</li>
+      <li>Membangkitkan semangat berbagi dengan sesama</li>
+     </ul>
+     <h3 style="color: #764ba2; margin-bottom: 1rem;">🤝 Hidup Damai dengan Saling Mema'afkan:</h3>
+     <ul style="padding-left: 1.5rem;">
+      <li><strong>Meneladani Allah Yang Maha Pengampun</strong> - Seperti Allah tidak meninggalkan kita, kita pun harus memaafkan kesalahan orang lain</li>
+      <li><strong>Melepaskan Dendam</strong> - Memaafkan membebaskan hati dari beban dan kedengkian</li>
+      <li><strong>Menciptakan Perdamaian</strong> - Dengan saling memaafkan, tercipta lingkungan yang damai dan harmonis</li>
+      <li><strong>Mendapat Pahala</strong> - Allah mencintai hamba yang pemaaf dan akan mengampuni dosanya</li>
+      <li><strong>Contoh Rasulullah SAW</strong> - Beliau selalu memaafkan bahkan kepada musuh yang menyakitinya</li>
+     </ul>
+    </div><button class="btn btn-success" onclick="closeModal('hikmahModal')">Tutup</button>
+   </div>
+  </div>
+  <script>
+        let studentData = {
+            nama: '',
+            kelas: ''
+        };
+        
+        let currentQuizLevel = '';
+        let currentQuestionIndex = 0;
+        let currentScore = 0;
+        let quizQuestions = [];
+        
+        const defaultConfig = {
+            main_title: "🌟 Surah Ad-Duha 🌟",
+            subtitle: "Media Pembelajaran Interaktif Futuristik",
+            start_button: "🚀 Mulai Belajar",
+            quiz_button: "🏆 Kuis Interaktif",
+            creator_text: "Created by: Syahrial",
+            background_color: "#667eea",
+            surface_color: "#ffffff",
+            text_color: "#333333",
+            primary_action_color: "#764ba2",
+            secondary_action_color: "#4facfe",
+            font_family: "Segoe UI",
+            font_size: 16
+        };
+
+        const ayatData = [
+            { arab: "وَالضُّحَىٰ", latin: "Wadh-dhuhaa", terjemah: "Demi waktu duha (pagi)", number: 1 },
+            { arab: "وَاللَّيْلِ إِذَا سَجَىٰ", latin: "Wal-laili idzaa sajaa", terjemah: "Dan demi malam apabila telah sunyi", number: 2 },
+            { arab: "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ", latin: "Maa wadda'aka rabbuka wa maa qalaa", terjemah: "Tuhanmu tidak meninggalkan kamu dan tidak pula membenci", number: 3 }
+        ];
+        
+        const quizData = {
+            easy: [
+                { q: "Surah Ad-Duha adalah surah ke berapa dalam Al-Qur'an?", options: ["91", "92", "93", "94"], correct: 2 },
+                { q: "Berapa jumlah ayat dalam Surah Ad-Duha?", options: ["9", "10", "11", "12"], correct: 2 },
+                { q: "Apa arti kata 'Ad-Duha'?", options: ["Malam", "Pagi", "Siang", "Sore"], correct: 1 },
+                { q: "Di kota mana Surah Ad-Duha diturunkan?", options: ["Madinah", "Makkah", "Thaif", "Jeddah"], correct: 1 },
+                { q: "Siapa yang dimaksud dalam ayat 'Maa wadda'aka rabbuka'?", options: ["Nabi Ibrahim", "Nabi Musa", "Nabi Muhammad", "Nabi Isa"], correct: 2 },
+                { q: "Apa pesan utama ayat pertama Surah Ad-Duha?", options: ["Bersumpah dengan waktu duha", "Bersumpah dengan malam", "Perintah shalat", "Perintah puasa"], correct: 0 },
+                { q: "Sikap apa yang diperintahkan terhadap anak yatim?", options: ["Mengabaikan", "Berlaku sewenang-wenang", "Tidak berlaku sewenang-wenang", "Menghardik"], correct: 2 },
+                { q: "Apa yang harus dilakukan terhadap nikmat Allah?", options: ["Disembunyikan", "Diceritakan dengan syukur", "Dilupakan", "Diabaikan"], correct: 1 },
+                { q: "Ayat 'Wa anta'aa-ila fa'aghnaa' artinya?", options: ["Dia mendapatimu yatim", "Dia mendapatimu bingung", "Dia mendapatimu kekurangan", "Dia memberimu petunjuk"], correct: 2 },
+                { q: "Surah Ad-Duha mengajarkan untuk?", options: ["Bersyukur dan berbagi", "Sombong", "Kikir", "Dengki"], correct: 0 }
+            ],
+            medium: [
+                { q: "Dalam ayat 'Wa lal-aakhiratu khayrul laka minal-uulaa', apa maksud 'aakhirah'?", options: ["Masa lalu", "Masa depan/akhirat", "Sekarang", "Besok"], correct: 1 },
+                { q: "Hikmah apa yang dapat diambil dari ayat 'Wa wajadaka dhaalan fahadaa'?", options: ["Allah memberi harta", "Allah memberi petunjuk", "Allah memberi rumah", "Allah memberi jabatan"], correct: 1 },
+                { q: "Mengapa Surah Ad-Duha turun kepada Rasulullah?", options: ["Untuk perintah jihad", "Untuk menghibur dan menguatkan", "Untuk hukum waris", "Untuk ibadah haji"], correct: 1 },
+                { q: "Apa makna 'sawfa yu'tiika rabbuka fatardha'?", options: ["Allah akan membenci", "Allah akan meninggalkan", "Allah akan memberi hingga puas", "Allah akan menghukum"], correct: 2 },
+                { q: "Sikap terhadap orang yang meminta-minta menurut Surah Ad-Duha?", options: ["Menghardik", "Mengabaikan", "Tidak menghardik", "Memarahi"], correct: 2 },
+                { q: "Pesan moral apa yang terkandung dalam ayat tentang anak yatim?", options: ["Harus kaya", "Kasih sayang dan perlindungan", "Dihindari", "Ditinggalkan"], correct: 1 },
+                { q: "Apa hubungan Surah Ad-Duha dengan sifat pemaaf Allah?", options: ["Tidak ada", "Allah tidak pernah marah", "Allah tidak meninggalkan hambanya", "Allah selalu menghukum"], correct: 2 },
+                { q: "Bagaimana cara mengamalkan ayat 'Wa amma bi ni'mati rabbika fahaddits'?", options: ["Menyombongkan diri", "Bersyukur dan berbagi", "Menyimpan untuk diri sendiri", "Melupakan nikmat"], correct: 1 },
+                { q: "Apa makna 'saja' dalam ayat kedua?", options: ["Gelap pekat", "Terang benderang", "Sunyi dan tenang", "Berisik"], correct: 2 },
+                { q: "Pelajaran apa tentang memaafkan dalam konteks Surah Ad-Duha?", options: ["Membalas dendam", "Meneladani sifat Allah yang tidak meninggalkan hambanya", "Mendendam", "Mengabaikan"], correct: 1 }
+            ],
+            hard: [
+                { q: "Dalam konteks maqashid syariah, Surah Ad-Duha berkaitan dengan?", options: ["Hifz al-din dan hifz al-nafs", "Hifz al-mal saja", "Hifz al-nasl saja", "Tidak berkaitan"], correct: 0 },
+                { q: "Bagaimana Surah Ad-Duha mengajarkan konsep ihsan dalam muamalah?", options: ["Berbuat baik kepada yatim dan miskin", "Hanya untuk keluarga", "Hanya untuk orang kaya", "Tidak mengajarkan"], correct: 0 },
+                { q: "Apa relevansi Surah Ad-Duha dengan pendidikan karakter masa kini?", options: ["Tidak relevan", "Mengajarkan empati, syukur, dan berbagi", "Hanya untuk zaman dulu", "Tidak penting"], correct: 1 },
+                { q: "Bagaimana Surah Ad-Duha membangun konsep resiliensi (ketahanan mental)?", options: ["Tidak membangun", "Dengan meyakinkan bahwa masa depan lebih baik", "Dengan menakut-nakuti", "Dengan membuat pasrah"], correct: 1 },
+                { q: "Apa makna filosofis dari sumpah Allah dengan waktu duha dan malam?", options: ["Tidak ada makna", "Pergantian siang malam biasa", "Simbol harapan setelah kesulitan", "Hanya ritual"], correct: 2 },
+                { q: "Bagaimana mengimplementasikan ayat 'fa la taqhar' di era digital?", options: ["Tidak relevan", "Tidak mem-bully dan menghormati yang lemah", "Hanya di dunia nyata", "Diabaikan"], correct: 1 },
+                { q: "Apa hubungan Surah Ad-Duha dengan konsep 'hidup damai dengan memaafkan'?", options: ["Tidak ada", "Allah tidak meninggalkan kita, maka kita harus memaafkan orang lain", "Hanya tentang harta", "Hanya tentang yatim"], correct: 1 },
+                { q: "Bagaimana Surah Ad-Duha memotivasi dalam menghadapi bullying?", options: ["Membalas", "Yakin Allah bersama kita dan tidak meninggalkan", "Diam saja", "Melarikan diri"], correct: 1 },
+                { q: "Apa dimensi sosial yang ditekankan Surah Ad-Duha?", options: ["Individualisme", "Kepedulian sosial dan berbagi", "Mengejar kekayaan", "Mementingkan diri sendiri"], correct: 1 },
+                { q: "Bagaimana Surah Ad-Duha mengajarkan gratitude (syukur) dalam psikologi positif?", options: ["Tidak mengajarkan", "Menyadari dan menceritakan nikmat Allah", "Hanya berdoa", "Pasrah tanpa usaha"], correct: 1 }
+            ]
+        };
+
+        const dataHandler = {
+            onDataChanged(data) {
+                updateLeaderboard(data);
+            }
+        };
+
+        async function initApp() {
+            const initResult = await window.dataSdk.init(dataHandler);
+            if (!initResult.isOk) {
+                console.error("Gagal menginisialisasi Data SDK");
+            }
+        }
+
+        const element = {
+            defaultConfig: defaultConfig,
+            onConfigChange: async (config) => {
+                const customFont = config.font_family || defaultConfig.font_family;
+                const baseFontStack = 'Segoe UI, Tahoma, Geneva, Verdana, sans-serif';
+                const baseSize = config.font_size || defaultConfig.font_size;
+
+                document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+                const mainTitle = document.getElementById('mainTitle');
+                if (mainTitle) {
+                    mainTitle.textContent = config.main_title || defaultConfig.main_title;
+                    mainTitle.style.fontSize = `${baseSize * 2.5}px`;
+                }
+
+                const subtitle = document.getElementById('subtitle');
+                if (subtitle) {
+                    subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+                    subtitle.style.fontSize = `${baseSize * 1.2}px`;
+                }
+
+                const startButton = document.getElementById('startButton');
+                if (startButton) {
+                    startButton.textContent = config.start_button || defaultConfig.start_button;
+                    startButton.style.fontSize = `${baseSize * 1.2}px`;
+                }
+
+                const quizButton = document.getElementById('quizButton');
+                if (quizButton) {
+                    quizButton.textContent = config.quiz_button || defaultConfig.quiz_button;
+                }
+
+                const creatorText = document.getElementById('creatorText');
+                if (creatorText) {
+                    creatorText.textContent = config.creator_text || defaultConfig.creator_text;
+                    creatorText.style.fontSize = `${baseSize}px`;
+                }
+
+                const backgroundColor = config.background_color || defaultConfig.background_color;
+                const surfaceColor = config.surface_color || defaultConfig.surface_color;
+                const textColor = config.text_color || defaultConfig.text_color;
+                const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+                const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+
+                document.body.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${primaryColor} 25%, #f093fb 50%, ${secondaryColor} 75%, #00f2fe 100%)`;
+
+                const cards = document.querySelectorAll('.card');
+                cards.forEach(card => {
+                    card.style.background = `${surfaceColor}`;
+                    card.style.color = textColor;
+                });
+
+                const buttons = document.querySelectorAll('.btn-primary');
+                buttons.forEach(btn => {
+                    btn.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${primaryColor} 100%)`;
+                });
+
+                const labels = document.querySelectorAll('label, h1, h2, h3, p');
+                labels.forEach(label => {
+                    label.style.color = textColor;
+                });
+            },
+            mapToCapabilities: (config) => ({
+                recolorables: [
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.surface_color || defaultConfig.surface_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ surface_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.primary_action_color || defaultConfig.primary_action_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ primary_action_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ secondary_action_color: value });
+                            }
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: {
+                    get: () => config.font_family || defaultConfig.font_family,
+                    set: (value) => {
+                        if (window.elementSdk) {
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    }
+                },
+                fontSizeable: {
+                    get: () => config.font_size || defaultConfig.font_size,
+                    set: (value) => {
+                        if (window.elementSdk) {
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }
+            }),
+            mapToEditPanelValues: (config) => new Map([
+                ["main_title", config.main_title || defaultConfig.main_title],
+                ["subtitle", config.subtitle || defaultConfig.subtitle],
+                ["start_button", config.start_button || defaultConfig.start_button],
+                ["quiz_button", config.quiz_button || defaultConfig.quiz_button],
+                ["creator_text", config.creator_text || defaultConfig.creator_text]
+            ])
+        };
+
+        if (window.elementSdk) {
+            window.elementSdk.init(element);
+        }
+
+        document.getElementById('studentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            studentData.nama = document.getElementById('nama').value;
+            studentData.kelas = document.getElementById('kelas').value;
+            
+            document.getElementById('welcomeName').textContent = studentData.nama;
+            document.getElementById('welcomeClass').textContent = studentData.kelas;
+            
+            showPage('menuPage');
+        });
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            if (pageId === 'hafalanPage') {
+                initHafalan();
+            } else if (pageId === 'dragDropPage') {
+                initDragDrop();
+            }
+        }
+
+        function updateProgress(percent) {
+            document.getElementById('progressFill').style.width = percent + '%';
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function initHafalan() {
+            const container = document.getElementById('hafalanContainer');
+            container.innerHTML = '';
+            
+            ayatData.forEach(ayat => {
+                const ayatCard = document.createElement('div');
+                ayatCard.style.cssText = 'background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 1.5rem; border-radius: 15px; margin-bottom: 1rem; cursor: pointer; transition: all 0.3s ease;';
+                
+                ayatCard.innerHTML = `
+                    <div class="ayat-arabic">${ayat.arab}</div>
+                    <p style="color: #667eea; font-weight: 600; margin: 0.5rem 0;">${ayat.latin}</p>
+                    <p style="color: #555; display: none;" class="terjemah">${ayat.terjemah}</p>
+                `;
+                
+                ayatCard.addEventListener('click', function() {
+                    const terjemah = this.querySelector('.terjemah');
+                    if (terjemah.style.display === 'none') {
+                        terjemah.style.display = 'block';
+                        this.style.transform = 'scale(1.02)';
+                    } else {
+                        terjemah.style.display = 'none';
+                        this.style.transform = 'scale(1)';
+                    }
+                });
+                
+                container.appendChild(ayatCard);
+            });
+        }
+
+        function initDragDrop() {
+            const dragItems = document.getElementById('dragItems');
+            const dropZone = document.getElementById('dropZone');
+            
+            dragItems.innerHTML = '';
+            dropZone.innerHTML = '<p style="text-align: center; color: #667eea; font-weight: 600;">Letakkan ayat di sini</p>';
+            
+            const shuffled = [...ayatData].sort(() => Math.random() - 0.5);
+            
+            shuffled.forEach(ayat => {
+                const item = document.createElement('div');
+                item.className = 'drag-item';
+                item.draggable = true;
+                item.dataset.number = ayat.number;
+                item.textContent = `${ayat.latin}`;
+                
+                item.addEventListener('dragstart', function(e) {
+                    e.dataTransfer.setData('text/plain', this.dataset.number);
+                    this.style.opacity = '0.5';
+                });
+                
+                item.addEventListener('dragend', function() {
+                    this.style.opacity = '1';
+                });
+                
+                dragItems.appendChild(item);
+            });
+            
+            dropZone.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('drag-over');
+            });
+            
+            dropZone.addEventListener('dragleave', function() {
+                this.classList.remove('drag-over');
+            });
+            
+            dropZone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('drag-over');
+                
+                const number = e.dataTransfer.getData('text/plain');
+                const draggedItem = document.querySelector(`[data-number="${number}"]`);
+                
+                if (draggedItem) {
+                    this.appendChild(draggedItem);
+                }
+            });
+        }
+
+        function checkDragDrop() {
+            const dropZone = document.getElementById('dropZone');
+            const items = dropZone.querySelectorAll('.drag-item');
+            
+            let correct = true;
+            items.forEach((item, index) => {
+                if (parseInt(item.dataset.number) !== index + 1) {
+                    correct = false;
+                }
+            });
+            
+            if (items.length === ayatData.length && correct) {
+                createConfetti();
+                showSuccessMessage('🎉 Hebat! Urutan ayat benar semua!');
+                playPraise();
+            } else {
+                showErrorMessage('❌ Belum benar, coba lagi!');
+            }
+        }
+
+        function startQuiz(level) {
+            currentQuizLevel = level;
+            currentQuestionIndex = 0;
+            currentScore = 0;
+            quizQuestions = [...quizData[level]];
+            
+            const badge = document.getElementById('quizLevelBadge');
+            if (level === 'easy') {
+                badge.className = 'level-badge level-easy';
+                badge.textContent = '🌟 Level Mudah';
+            } else if (level === 'medium') {
+                badge.className = 'level-badge level-medium';
+                badge.textContent = '⭐ Level Menengah';
+            } else {
+                badge.className = 'level-badge level-hard';
+                badge.textContent = '💫 Level Sulit';
+            }
+            
+            showPage('quizPage');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQuestionIndex >= quizQuestions.length) {
+                finishQuiz();
+                return;
+            }
+            
+            const question = quizQuestions[currentQuestionIndex];
+            document.getElementById('questionNumber').textContent = `Soal ${currentQuestionIndex + 1} dari ${quizQuestions.length}`;
+            document.getElementById('questionText').textContent = question.q;
+            document.getElementById('scoreDisplay').textContent = `Skor: ${currentScore} / ${quizQuestions.length}`;
+            
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'quiz-option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectAnswer(index);
+                container.appendChild(optionDiv);
+            });
+            
+            document.getElementById('nextButton').style.display = 'none';
+        }
+
+        function selectAnswer(selectedIndex) {
+            const question = quizQuestions[currentQuestionIndex];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            
+            if (selectedIndex === question.correct) {
+                options[selectedIndex].classList.add('correct');
+                currentScore++;
+                createStars();
+                createConfetti();
+                createMoneyRain();
+                playPraise();
+                showSuccessMessage('✅ Benar! Luar biasa!');
+            } else {
+                options[selectedIndex].classList.add('wrong');
+                options[question.correct].classList.add('correct');
+                showErrorMessage('❌ Belum tepat. Jawaban yang benar sudah ditandai.');
+            }
+            
+            document.getElementById('scoreDisplay').textContent = `Skor: ${currentScore} / ${quizQuestions.length}`;
+            document.getElementById('nextButton').style.display = 'block';
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        async function finishQuiz() {
+            const percentage = (currentScore / quizQuestions.length) * 100;
+            let message = '';
+            
+            if (percentage >= 90) {
+                message = '🏆 SEMPURNA! Anda adalah juara sejati!';
+                createConfetti();
+                createMoneyRain();
+            } else if (percentage >= 70) {
+                message = '⭐ BAGUS! Pemahaman Anda sangat baik!';
+                createConfetti();
+            } else if (percentage >= 50) {
+                message = '👍 LUMAYAN! Terus belajar ya!';
+            } else {
+                message = '💪 Jangan menyerah! Ulangi lagi untuk hasil lebih baik!';
+            }
+            
+            document.getElementById('questionNumber').textContent = 'Kuis Selesai!';
+            document.getElementById('questionText').innerHTML = `
+                <div style="text-align: center;">
+                    <h2 style="color: #667eea; margin-bottom: 1rem;">${message}</h2>
+                    <div class="score-display" style="font-size: 2rem; margin: 2rem 0;">
+                        ${currentScore} / ${quizQuestions.length}
+                    </div>
+                    <p style="font-size: 1.3rem; color: #555;">Nilai Anda: ${percentage.toFixed(0)}%</p>
+                </div>
+            `;
+            document.getElementById('optionsContainer').innerHTML = '';
+            document.getElementById('nextButton').style.display = 'none';
+
+            const recordCount = (await window.dataSdk.init(dataHandler)).isOk ? 0 : 0;
+            
+            if (recordCount < 999) {
+                const createResult = await window.dataSdk.create({
+                    nama: studentData.nama,
+                    kelas: studentData.kelas,
+                    quiz_level: currentQuizLevel,
+                    score: currentScore,
+                    timestamp: new Date().toISOString()
+                });
+                
+                if (!createResult.isOk) {
+                    console.error("Gagal menyimpan skor");
+                }
+            }
+        }
+
+        function updateLeaderboard(data) {
+            const container = document.getElementById('leaderboardContainer');
+            if (!container) return;
+            
+            const sortedData = [...data].sort((a, b) => b.score - a.score).slice(0, 10);
+            
+            container.innerHTML = '';
+            
+            if (sortedData.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: white;">Belum ada data leaderboard. Mulai kuis untuk menjadi yang pertama! 🏆</p>';
+                return;
+            }
+            
+            sortedData.forEach((item, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'leaderboard-item';
+                itemDiv.innerHTML = `
+                    <div class="leaderboard-rank">${index + 1}</div>
+                    <div class="leaderboard-name">${item.nama} - ${item.kelas}</div>
+                    <div class="leaderboard-score">${item.score} poin</div>
+                `;
+                container.appendChild(itemDiv);
+            });
+        }
+
+        function submitReflection() {
+            const ref1 = document.getElementById('reflection1').value;
+            const ref2 = document.getElementById('reflection2').value;
+            const ref3 = document.getElementById('reflection3').value;
+            
+            if (ref1 && ref2 && ref3) {
+                createConfetti();
+                showSuccessMessage('🎉 Refleksi berhasil disimpan! Terima kasih atas partisipasi Anda!');
+                updateProgress(100);
+                
+                setTimeout(() => {
+                    showPage('menuPage');
+                }, 2000);
+            } else {
+                showErrorMessage('⚠️ Mohon lengkapi semua pertanyaan refleksi.');
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animation = `confettiFall ${2 + Math.random() * 3}s linear forwards`;
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        function createStars() {
+            for (let i = 0; i < 5; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.textContent = '⭐';
+                star.style.position = 'fixed';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 50 + '%';
+                star.style.zIndex = '9999';
+                document.body.appendChild(star);
+                
+                setTimeout(() => star.remove(), 1000);
+            }
+        }
+
+        function createMoneyRain() {
+            for (let i = 0; i < 20; i++) {
+                const money = document.createElement('div');
+                money.textContent = '💰';
+                money.style.position = 'fixed';
+                money.style.left = Math.random() * 100 + '%';
+                money.style.top = '-50px';
+                money.style.fontSize = '2rem';
+                money.style.zIndex = '9999';
+                money.style.animation = 'confettiFall 3s linear forwards';
+                money.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(money);
+                
+                setTimeout(() => money.remove(), 3500);
+            }
+        }
+
+        function playPraise() {
+            const praises = [
+                'Hebat sekali!',
+                'Luar biasa!',
+                'Sempurna!',
+                'Kamu pintar!',
+                'Mantap!'
+            ];
+            const praise = praises[Math.floor(Math.random() * praises.length)];
+            console.log('🎉 ' + praise);
+        }
+
+        function showSuccessMessage(message) {
+            const toast = document.createElement('div');
+            toast.textContent = message;
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 15px;
+                font-weight: 600;
+                z-index: 10000;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                animation: fadeIn 0.3s ease;
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function showErrorMessage(message) {
+            const toast = document.createElement('div');
+            toast.textContent = message;
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 15px;
+                font-weight: 600;
+                z-index: 10000;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                animation: fadeIn 0.3s ease;
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        initApp();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9de849d5d4ce7982',t:'MTc3Mzg3OTM4Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
